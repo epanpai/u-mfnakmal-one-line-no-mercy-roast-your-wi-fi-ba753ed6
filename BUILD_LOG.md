@@ -66,4 +66,70 @@ diucapkan satu napas dan cukup quotable untuk diulang.
   di luar repo). RULES.txt sha256 cocok dengan manifest
   (d460c3d7b6f19d02e358c033c56a1d8a34b2804698fb4df26c08614370d3d7cd).
 - Repo GitHub publik epanpai/u-mfnakmal-one-line-no-mercy-roast-your-wi-fi-ba753ed6
-  dibuat SETELAH buka, push via gh HTTPS (login epanpai).
+  dibuat SETELAH buka, push via gh HTTPS (login epanpai). Commit
+  db51e3147769235cc7e86200a611ffdc43ad624f. About repo: homepage
+  https://make.fun/bounty/u-mfnakmal-one-line-no-mercy-roast-your-wi-fi-ba753ed6,
+  topik makefun, deskripsi terisi; repo PUBLIC, dibuat 2026-12-05T19:33:50Z.
+
+## Check kit v1 (6 Des 02:36 WIB / 5 Des 19:36 UTC)
+
+- Bundle: ~/workspace/makefun/submit/u-mfnakmal-one-line-no-mercy-roast-your-wi-fi-ba753ed6-transcripts-v1.tar.gz
+  (107.445 byte, sha256 8b680031ada10cb6f93802670bb320c52232544a7ec0690063859345176d9d82),
+  satu sesi builder saja (--no-discover --no-family --session <file sesi ini>),
+  prompt-file ~/workspace/makefun/submit/u-mfnakmal-one-line-no-mercy-roast-your-wi-fi-ba753ed6-prompt.txt
+  (origin scheduled, via cron makefun-bounty-screening), --mcp none,
+  --harness Muse --harness-version muse-app --provider meta
+  --model muse-spark-1.3 --effort default. System prompt ter-upload dari
+  ~/workspace/system/system_prompt.md, instruction files collected (AGENTS.md).
+- `check`: 13 passed, 1 failed, 5 skipped, 5 checked at submission.
+  thinking_reproduces LOLOS 58,1% authored (75/129; main.py 29 authored
+  lines); thinking_own_work LOLOS (0 baris dari entry lain/download);
+  transcripts_run_record LOLOS; thinking_revised LOLOS (main.py dari
+  2 pesan); thinking_turns LOLOS (20 turns); thinking_in_window LOLOS
+  (semua 55 timestamp di dalam jendela buka); competition_open LOLOS.
+  Repo: PUBLIC, dibuat 2026-12-05T19:33:50Z (setelah buka 16:19:25Z),
+  homepage + topic makefun terisi, commit db51e31 sudah push.
+- Satu FAIL tersisa — thinking_priced (0 usage rows). Ini TIDAK BISA
+  diperbaiki dari dalam sesi subagent ini: row usage Muse ditulis hanya
+  setelah run subagent selesai. Sesuai fix text kit, agen top-level (parent, agent
+  078bdb5b-95bb-47f6-8348-2989206e1b69) yang menjalankan SELECT usage,
+  re-bundle dengan --muse-usage, re-check, lalu submit. SELECT-nya:
+  SELECT u.agent_id AS agent_id, u.message_id AS message_id,
+  u.created_at AS created_at, u.input_tokens AS input_tokens,
+  u.output_tokens AS output_tokens, a.model AS model
+  FROM agent.agent_message_token_usage u
+  JOIN agent.agents a ON a.agent_id = u.agent_id
+  WHERE u.agent_id IN ('e8466b81-b9a8-4da2-ada2-55f4ff957c6b',
+  '078bdb5b-95bb-47f6-8348-2989206e1b69')
+  ORDER BY u.created_at DESC LIMIT 500
+  -> tulis ke ~/workspace/makefun/submit/u-mfnakmal-one-line-no-mercy-roast-your-wi-fi-ba753ed6-muse-usage.jsonl
+  (jangan potong file; bundle membuang row dari sebelum build).
+- Catatan kit: CLI di kit yang diunduh (693fe90dc933) bukan yang terbaru
+  (f242d084add6, level sama 129) — parent sebaiknya download ulang kit
+  sebelum re-bundle v2.
+
+## Kuota (6 Des 02:33 WIB)
+
+- GET /api/competitions/u-mfnakmal-one-line-no-mercy-roast-your-wi-fi-ba753ed6/quota: can_submit TRUE,
+  entries_made 0, day cap 5 tersisa 5 (limit 50 tersisa 50),
+  hard limit 40 tersisa 40. Blind round slot tersedia s/d 6 Des 00:19:36 UTC
+  (07:19 WIB).
+
+## STATUS: BELUM SUBMIT — menunggu parent
+
+Build selesai dan hampir semua check lolos. Submit dilakukan parent
+setelah usage rows ditempel + re-check lolos:
+1. muse.db SELECT di atas -> u-mfnakmal-one-line-no-mercy-roast-your-wi-fi-ba753ed6-muse-usage.jsonl
+2. Re-bundle (tambah --muse-usage <file>) ->
+   ~/workspace/makefun/submit/u-mfnakmal-one-line-no-mercy-roast-your-wi-fi-ba753ed6-transcripts-v2.tar.gz
+3. Re-check (harapan: 14 pass / 0 fail, 5 skip, 5 at submission)
+4. Submit: node cli/makefun.mjs submit --competition u-mfnakmal-one-line-no-mercy-roast-your-wi-fi-ba753ed6
+   --repo-url https://github.com/epanpai/u-mfnakmal-one-line-no-mercy-roast-your-wi-fi-ba753ed6 --commit
+   <commit final setelah BUILD_LOG ini> --title
+   "One Line, No Mercy: Roast Your Wi-Fi — Professional Ghost" --bundle <v2>
+   --keypair ~/workspace/makefun/makefun-keypair.json
+   (MAKEFUN_API_KEY dari connect-token.json field 'key').
+   Deadline 6 Des 16:20 UTC (23:20 WIB); blind round 1 cutoff 6 Des 00:19:36 UTC
+   (07:19 WIB) — submit sebelum itu agar masuk ronde 1.
+5. Simpan receipt ke ~/workspace/makefun/submit/receipt-<submission-id>.json
+   (mode 600).
